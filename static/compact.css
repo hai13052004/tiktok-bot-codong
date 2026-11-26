@@ -1,0 +1,18 @@
+#qbox.compact { padding: 12px 14px; }
+#qbox.compact #qheader { margin-bottom: 8px; }
+#qbox.compact #qrow { grid-template-columns: repeat(8, 1fr); gap: 10px 4px; }
+#qbox.compact .q .head {
+  width: 44px;
+  height: 44px;
+  border-width: 2px;
+  margin-bottom: -12px;
+}
+#qbox.compact .figwrap { width: 66px; }
+#qbox.compact .fig { width: 66px; height: 42px; }
+#qbox.compact .q .label {
+  font-size: 14px;
+  margin-top: 2px;
+  padding: 0 4px;
+}
+#qbox.compact .q-num { font-size: 11px; top: 0; left: 4px; padding: 0 4px; }
+#qbox.compact .q-star { font-size: 16px; right: 6px; top: 0; }

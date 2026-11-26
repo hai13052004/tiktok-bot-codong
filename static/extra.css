@@ -1,0 +1,71 @@
+#stage {
+  background:
+    linear-gradient(rgba(10, 4, 20, 0.3), rgba(10, 4, 20, 0.55)),
+    url("/static/bg.svg") center / cover no-repeat,
+    linear-gradient(#3a1250, #12051c);
+}
+
+#qbox { background: rgba(20, 8, 30, 0.72); }
+#qrow { grid-template-columns: repeat(6, 1fr); gap: 16px 8px; }
+.q { background: none; padding: 0; }
+.q .head {
+  width: 72px;
+  height: 72px;
+  border-width: 3px;
+  margin-bottom: -20px;
+  box-shadow: 0 0 10px rgba(255, 217, 102, 0.5);
+}
+.figwrap { width: 100px; margin: 0 auto; position: relative; z-index: 1; }
+.fig { display: block; width: 100px; height: 64px; }
+.q .label {
+  font-size: 18px;
+  margin-top: 4px;
+  background: rgba(0, 0, 0, 0.55);
+  border-radius: 10px;
+  padding: 1px 6px;
+}
+.q-star {
+  position: absolute;
+  top: 2px;
+  right: 14px;
+  font-size: 22px;
+  color: #ffd966;
+  z-index: 4;
+  text-shadow: 0 0 6px #000;
+}
+.more {
+  grid-column: 1 / -1;
+  text-align: center;
+  font-size: 22px;
+  color: #ffd966;
+  text-shadow: 0 2px 4px #000;
+}
+
+#bubble {
+  position: absolute;
+  left: 90px;
+  top: 360px;
+  width: 900px;
+  box-sizing: border-box;
+  padding: 22px 30px;
+  background: #fff8e7;
+  color: #4a1c1c;
+  border: 3px solid #e6b35a;
+  border-radius: 28px;
+  font-size: 30px;
+  line-height: 1.4;
+  text-align: center;
+  z-index: 12;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  animation: rise 0.5s ease-out;
+}
+#bubble:after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -22px;
+  margin-left: -16px;
+  border-width: 22px 16px 0;
+  border-style: solid;
+  border-color: #fff8e7 transparent transparent;
+}

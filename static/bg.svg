@@ -1,0 +1,361 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920">
+  <defs>
+    
+    <linearGradient id="bgWall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1b0905" />
+      <stop offset="40%" stop-color="#3a160c" />
+      <stop offset="75%" stop-color="#4e1e10" />
+      <stop offset="100%" stop-color="#240c06" />
+    </linearGradient>
+
+    
+    <linearGradient id="woodDark" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2b0f07" />
+      <stop offset="30%" stop-color="#5c2414" />
+      <stop offset="55%" stop-color="#75301b" />
+      <stop offset="85%" stop-color="#471a0d" />
+      <stop offset="100%" stop-color="#210b05" />
+    </linearGradient>
+
+    <linearGradient id="woodHoriz" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6e2c18" />
+      <stop offset="50%" stop-color="#4a1b0d" />
+      <stop offset="100%" stop-color="#260c05" />
+    </linearGradient>
+
+    
+    <linearGradient id="redVelvet" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8b1111" />
+      <stop offset="50%" stop-color="#b81d1d" />
+      <stop offset="100%" stop-color="#590909" />
+    </linearGradient>
+
+    <linearGradient id="redCurtain" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#4d0707" />
+      <stop offset="35%" stop-color="#9e1414" />
+      <stop offset="70%" stop-color="#c41e1e" />
+      <stop offset="100%" stop-color="#420505" />
+    </linearGradient>
+
+    
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fce38a" />
+      <stop offset="50%" stop-color="#d49b27" />
+      <stop offset="100%" stop-color="#8a5a10" />
+    </linearGradient>
+
+    
+    <radialGradient id="centerGlow" cx="50%" cy="56%" r="48%">
+      <stop offset="0%" stop-color="#ff9d42" stop-opacity="0.38" />
+      <stop offset="45%" stop-color="#c0392b" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#1b0905" stop-opacity="0" />
+    </radialGradient>
+
+    
+    <radialGradient id="lanternGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffdf73" stop-opacity="0.75" />
+      <stop offset="45%" stop-color="#e74c3c" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#e74c3c" stop-opacity="0" />
+    </radialGradient>
+
+    
+    <linearGradient id="floorWood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2b1008" />
+      <stop offset="30%" stop-color="#4d1e10" />
+      <stop offset="100%" stop-color="#1c0904" />
+    </linearGradient>
+
+    
+    <linearGradient id="smokeGrad" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.32" />
+      <stop offset="50%" stop-color="#f5cba7" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </linearGradient>
+
+    <filter id="softBlur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="14" />
+    </filter>
+    <filter id="heavyBlur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="32" />
+    </filter>
+
+    <style>
+      .smoke-wave1 {
+        animation: drift1 9s ease-in-out infinite;
+        transform-origin: center bottom;
+      }
+      .smoke-wave2 {
+        animation: drift2 12s ease-in-out infinite;
+        transform-origin: center bottom;
+      }
+      .lantern-sway {
+        animation: sway 5s ease-in-out infinite;
+        transform-origin: top center;
+      }
+      @keyframes drift1 {
+        0%, 100% { transform: translateY(0) scaleX(1); opacity: 0.7; }
+        50% { transform: translateY(-28px) scaleX(1.08); opacity: 0.95; }
+      }
+      @keyframes drift2 {
+        0%, 100% { transform: translateY(0) scaleX(1.05); opacity: 0.6; }
+        50% { transform: translateY(-36px) scaleX(0.95); opacity: 0.9; }
+      }
+      @keyframes sway {
+        0%, 100% { transform: rotate(-1.5deg); }
+        50% { transform: rotate(1.5deg); }
+      }
+    </style>
+  </defs>
+
+  
+  <rect width="1080" height="1920" fill="url(#bgWall)" />
+
+  
+  <g opacity="0.35">
+    <rect x="140" y="200" width="800" height="1150" fill="#260c05" stroke="#6e2c18" stroke-width="4" />
+    <line x1="240" y1="200" x2="240" y2="1350" stroke="#180703" stroke-width="6" />
+    <line x1="340" y1="200" x2="340" y2="1350" stroke="#180703" stroke-width="6" />
+    <line x1="440" y1="200" x2="440" y2="1350" stroke="#180703" stroke-width="6" />
+    <line x1="540" y1="200" x2="540" y2="1350" stroke="#180703" stroke-width="6" />
+    <line x1="640" y1="200" x2="640" y2="1350" stroke="#180703" stroke-width="6" />
+    <line x1="740" y1="200" x2="740" y2="1350" stroke="#180703" stroke-width="6" />
+    <line x1="840" y1="200" x2="840" y2="1350" stroke="#180703" stroke-width="6" />
+  </g>
+
+  
+  <ellipse cx="540" cy="1060" rx="520" ry="560" fill="url(#centerGlow)" />
+
+  
+  <g transform="translate(540, 1020)" opacity="0.22">
+    <circle r="310" fill="none" stroke="url(#goldGrad)" stroke-width="4" />
+    <circle r="285" fill="none" stroke="#e74c3c" stroke-width="10" stroke-dasharray="18 12" />
+    <circle r="250" fill="none" stroke="url(#goldGrad)" stroke-width="3" />
+    <circle r="190" fill="none" stroke="url(#goldGrad)" stroke-width="2" stroke-dasharray="8 8" />
+  </g>
+
+  
+  <g id="altar-backdrop">
+    
+    <rect x="230" y="650" width="620" height="580" fill="#2e1007" stroke="url(#goldGrad)" stroke-width="4" />
+    
+    <path d="M240 660 L840 660 L840 1050 Q540 1120 240 1050 Z" fill="url(#redVelvet)" />
+    <path d="M255 675 L825 675 L825 1030 Q540 1095 255 1030 Z" fill="none" stroke="url(#goldGrad)" stroke-width="3" />
+    
+    <circle cx="540" cy="830" r="65" fill="none" stroke="url(#goldGrad)" stroke-width="3" opacity="0.7" />
+    <circle cx="540" cy="830" r="45" fill="none" stroke="url(#goldGrad)" stroke-width="2" opacity="0.7" />
+
+    
+    <g transform="translate(540, 650)">
+      
+      <ellipse cx="0" cy="-12" rx="58" ry="14" fill="url(#goldGrad)" />
+      <path d="M-48 -12 C-55 32 55 32 48 -12 Z" fill="#b7791f" stroke="#fce38a" stroke-width="2" />
+      <rect x="-32" y="24" width="64" height="12" rx="4" fill="url(#goldGrad)" />
+      
+      <line x1="-10" y1="-12" x2="-14" y2="-52" stroke="#c0392b" stroke-width="3" />
+      <line x1="0" y1="-12" x2="0" y2="-56" stroke="#c0392b" stroke-width="3" />
+      <line x1="10" y1="-12" x2="14" y2="-52" stroke="#c0392b" stroke-width="3" />
+      <circle cx="-14" cy="-53" r="3" fill="#ff5722" />
+      <circle cx="0" cy="-57" r="3.5" fill="#ff5722" />
+      <circle cx="14" cy="-53" r="3" fill="#ff5722" />
+    </g>
+
+    
+    <g transform="translate(325, 650)">
+      <path d="M-18 0 C-28 -35 -12 -65 -10 -80 L10 -80 C12 -65 28 -35 18 0 Z" fill="#7b1fa2" opacity="0.4" />
+      <path d="M-18 0 C-28 -35 -12 -65 -10 -80 L10 -80 C12 -65 28 -35 18 0 Z" fill="#8e1b1b" stroke="url(#goldGrad)" stroke-width="2" />
+      
+      <path d="M-5 -80 Q-25 -125 -35 -140" stroke="#2e7d32" stroke-width="4" fill="none" />
+      <path d="M5 -80 Q22 -130 30 -150" stroke="#2e7d32" stroke-width="4" fill="none" />
+      <ellipse cx="-38" cy="-142" rx="22" ry="8" transform="rotate(-15 -38 -142)" fill="#1b5e20" />
+      <path d="M30 -150 C20 -165 25 -182 30 -188 C35 -182 40 -165 30 -150 Z" fill="#e53935" />
+      <path d="M30 -150 C14 -160 14 -176 22 -182 Z" fill="#c62828" />
+      <path d="M30 -150 C46 -160 46 -176 38 -182 Z" fill="#c62828" />
+    </g>
+
+    <g transform="translate(755, 650)">
+      <path d="M-18 0 C-28 -35 -12 -65 -10 -80 L10 -80 C12 -65 28 -35 18 0 Z" fill="#8e1b1b" stroke="url(#goldGrad)" stroke-width="2" />
+      <path d="M5 -80 Q25 -125 35 -140" stroke="#2e7d32" stroke-width="4" fill="none" />
+      <path d="M-5 -80 Q-22 -130 -30 -150" stroke="#2e7d32" stroke-width="4" fill="none" />
+      <ellipse cx="38" cy="-142" rx="22" ry="8" transform="rotate(15 38 -142)" fill="#1b5e20" />
+      <path d="M-30 -150 C-20 -165 -25 -182 -30 -188 C-35 -182 -40 -165 -30 -150 Z" fill="#e53935" />
+      <path d="M-30 -150 C-14 -160 -14 -176 -22 -182 Z" fill="#c62828" />
+      <path d="M-30 -150 C-46 -160 -46 -176 -38 -182 Z" fill="#c62828" />
+    </g>
+  </g>
+
+  
+  
+  <rect x="48" y="0" width="96" height="1560" fill="url(#woodDark)" />
+  <rect x="44" y="0" width="6" height="1560" fill="#180602" />
+  <rect x="142" y="0" width="6" height="1560" fill="#180602" />
+  
+  <path d="M32 1560 L160 1560 L170 1605 L22 1605 Z" fill="#3e2723" stroke="url(#goldGrad)" stroke-width="2" />
+
+  
+  <rect x="936" y="0" width="96" height="1560" fill="url(#woodDark)" />
+  <rect x="932" y="0" width="6" height="1560" fill="#180602" />
+  <rect x="1030" y="0" width="6" height="1560" fill="#180602" />
+  
+  <path d="M920 1560 L1048 1560 L1058 1605 L910 1605 Z" fill="#3e2723" stroke="url(#goldGrad)" stroke-width="2" />
+
+  
+  <g id="couplets">
+    
+    <rect x="64" y="420" width="64" height="760" rx="8" fill="url(#redVelvet)" stroke="url(#goldGrad)" stroke-width="3" />
+    <rect x="72" y="430" width="48" height="740" rx="4" fill="none" stroke="url(#goldGrad)" stroke-width="1.5" stroke-dasharray="6 4" />
+    
+    <g stroke="url(#goldGrad)" stroke-width="4" fill="none" stroke-linecap="round">
+      <path d="M84 480 H108 M96 468 V505 M82 505 H110" />
+      <path d="M84 560 H108 V585 H84 Z M96 550 V595" />
+      <path d="M82 645 L96 632 L110 645 M86 660 H106 M96 645 V675" />
+      <path d="M84 730 H108 M84 745 H108 M96 720 V760" />
+      <path d="M85 815 C85 805 107 805 107 815 C107 830 85 835 85 848 H108" />
+      <path d="M84 900 H108 M96 890 V930 M86 915 L106 915" />
+      <path d="M84 985 H108 V1015 H84 Z M84 1000 H108" />
+      <path d="M82 1070 H110 M96 1060 V1100 M85 1085 L107 1085" />
+    </g>
+
+    
+    <rect x="952" y="420" width="64" height="760" rx="8" fill="url(#redVelvet)" stroke="url(#goldGrad)" stroke-width="3" />
+    <rect x="960" y="430" width="48" height="740" rx="4" fill="none" stroke="url(#goldGrad)" stroke-width="1.5" stroke-dasharray="6 4" />
+    <g stroke="url(#goldGrad)" stroke-width="4" fill="none" stroke-linecap="round">
+      <path d="M972 480 H996 M984 468 V505 M970 505 H998" />
+      <path d="M972 560 H996 V585 H972 Z M984 550 V595" />
+      <path d="M970 645 L984 632 L998 645 M974 660 H994 M984 645 V675" />
+      <path d="M972 730 H996 M972 745 H996 M984 720 V760" />
+      <path d="M973 815 C973 805 995 805 995 815 C995 830 973 835 973 848 H996" />
+      <path d="M972 900 H996 M984 890 V930 M974 915 L994 915" />
+      <path d="M972 985 H996 V1015 H972 Z M972 1000 H996" />
+      <path d="M970 1070 H998 M984 1060 V1100 M973 1085 L995 1085" />
+    </g>
+  </g>
+
+  
+  
+  <rect x="0" y="0" width="1080" height="90" fill="url(#woodHoriz)" />
+  <rect x="0" y="86" width="1080" height="8" fill="url(#goldGrad)" />
+
+  
+  <path d="M144 90 Q240 240 144 520 L144 90 Z" fill="url(#redCurtain)" />
+  <path d="M144 90 Q320 210 540 130 Q760 210 936 90 Z" fill="url(#redVelvet)" stroke="url(#goldGrad)" stroke-width="3" />
+  <path d="M936 90 Q840 240 936 520 L936 90 Z" fill="url(#redCurtain)" />
+
+  
+  <g transform="translate(270, 120)">
+    <rect x="0" y="0" width="540" height="145" rx="14" fill="#2b0d06" stroke="url(#goldGrad)" stroke-width="6" />
+    <rect x="14" y="14" width="512" height="117" rx="8" fill="url(#redVelvet)" stroke="url(#goldGrad)" stroke-width="2" />
+    
+    <g stroke="url(#goldGrad)" stroke-width="5" fill="none" stroke-linecap="round">
+      
+      <path d="M105 48 H155 M130 36 V105 M100 74 H160 M110 102 H150" />
+      
+      <path d="M245 45 H295 M250 65 H290 V95 H250 Z M270 36 V108" />
+      
+      <path d="M385 45 H435 M395 45 V105 M425 45 V105 M395 75 H425 M385 105 H435" />
+    </g>
+  </g>
+
+  
+  <path d="M144 275 L936 275 L936 330 Q740 290 540 365 Q340 290 144 330 Z" fill="url(#woodHoriz)" stroke="url(#goldGrad)" stroke-width="4" />
+
+  
+  
+  <g class="lantern-sway" transform="translate(215, 290)">
+    <circle cx="0" cy="110" r="145" fill="url(#lanternGlow)" />
+    <line x1="0" y1="0" x2="0" y2="55" stroke="url(#goldGrad)" stroke-width="4" />
+    <rect x="-26" y="52" width="52" height="12" rx="4" fill="url(#goldGrad)" />
+    <ellipse cx="0" cy="105" rx="54" ry="48" fill="url(#redVelvet)" stroke="url(#goldGrad)" stroke-width="3" />
+    <ellipse cx="0" cy="105" rx="32" ry="48" fill="none" stroke="url(#goldGrad)" stroke-width="2" />
+    <rect x="-24" y="150" width="48" height="12" rx="4" fill="url(#goldGrad)" />
+    
+    <line x1="-10" y1="162" x2="-12" y2="215" stroke="#e74c3c" stroke-width="4" />
+    <line x1="0" y1="162" x2="0" y2="225" stroke="#f1c40f" stroke-width="4" />
+    <line x1="10" y1="162" x2="12" y2="215" stroke="#e74c3c" stroke-width="4" />
+  </g>
+
+  
+  <g class="lantern-sway" transform="translate(865, 290)">
+    <circle cx="0" cy="110" r="145" fill="url(#lanternGlow)" />
+    <line x1="0" y1="0" x2="0" y2="55" stroke="url(#goldGrad)" stroke-width="4" />
+    <rect x="-26" y="52" width="52" height="12" rx="4" fill="url(#goldGrad)" />
+    <ellipse cx="0" cy="105" rx="54" ry="48" fill="url(#redVelvet)" stroke="url(#goldGrad)" stroke-width="3" />
+    <ellipse cx="0" cy="105" rx="32" ry="48" fill="none" stroke="url(#goldGrad)" stroke-width="2" />
+    <rect x="-24" y="150" width="48" height="12" rx="4" fill="url(#goldGrad)" />
+    
+    <line x1="-10" y1="162" x2="-12" y2="215" stroke="#e74c3c" stroke-width="4" />
+    <line x1="0" y1="162" x2="0" y2="225" stroke="#f1c40f" stroke-width="4" />
+    <line x1="10" y1="162" x2="12" y2="215" stroke="#e74c3c" stroke-width="4" />
+  </g>
+
+  
+  
+  <polygon points="0,1320 1080,1320 1080,1920 0,1920" fill="url(#floorWood)" />
+  <line x1="0" y1="1320" x2="1080" y2="1320" stroke="url(#goldGrad)" stroke-width="4" />
+  
+  <g stroke="#1b0703" stroke-width="3" opacity="0.65">
+    <line x1="220" y1="1320" x2="40" y2="1920" />
+    <line x1="380" y1="1320" x2="290" y2="1920" />
+    <line x1="540" y1="1320" x2="540" y2="1920" />
+    <line x1="700" y1="1320" x2="790" y2="1920" />
+    <line x1="860" y1="1320" x2="1040" y2="1920" />
+  </g>
+
+  
+  <g id="seat-platform">
+    
+    <ellipse cx="540" cy="1475" rx="340" ry="55" fill="#0d0301" opacity="0.75" filter="url(#softBlur)" />
+    
+    <path d="M240 1370 L840 1370 L875 1445 L205 1445 Z" fill="url(#woodHoriz)" stroke="url(#goldGrad)" stroke-width="4" />
+    <rect x="205" y="1445" width="670" height="32" rx="6" fill="#2b0f07" stroke="url(#goldGrad)" stroke-width="3" />
+    
+    <path d="M275 1362 L805 1362 L835 1425 L245 1425 Z" fill="#d7b377" stroke="#9e1414" stroke-width="6" />
+    <path d="M295 1372 L785 1372 L810 1415 L270 1415 Z" fill="none" stroke="#b81d1d" stroke-width="2" stroke-dasharray="10 6" />
+    
+    <ellipse cx="540" cy="1392" rx="145" ry="24" fill="url(#redVelvet)" stroke="url(#goldGrad)" stroke-width="3" />
+  </g>
+
+  
+  
+  <g transform="translate(815, 1465)">
+    <ellipse cx="0" cy="36" rx="52" ry="12" fill="#0d0301" opacity="0.7" />
+    <path d="M-36 0 C-44 36 44 36 36 0 Z" fill="#8a5a10" stroke="url(#goldGrad)" stroke-width="3" />
+    <ellipse cx="0" cy="0" rx="36" ry="9" fill="#3a160c" stroke="url(#goldGrad)" stroke-width="2" />
+    
+    <path d="M-32 -2 C-28 -28 28 -28 32 -2 Z" fill="url(#goldGrad)" opacity="0.9" />
+    <circle cx="0" cy="-26" r="7" fill="#fce38a" />
+  </g>
+
+  
+  <g transform="translate(265, 1465)">
+    <ellipse cx="0" cy="36" rx="40" ry="10" fill="#0d0301" opacity="0.7" />
+    <rect x="-10" y="-35" width="20" height="65" fill="url(#goldGrad)" />
+    <ellipse cx="0" cy="30" rx="28" ry="8" fill="#8a5a10" />
+    
+    <rect x="-12" y="-85" width="24" height="50" rx="3" fill="#c0392b" stroke="#fce38a" stroke-width="1" />
+    
+    <circle cx="0" cy="-102" r="36" fill="url(#lanternGlow)" />
+    <path d="M0 -116 C-9 -102 -6 -90 0 -88 C6 -90 9 -102 0 -116 Z" fill="#ffeb3b" />
+    <path d="M0 -110 C-4 -102 -3 -94 0 -92 C3 -94 4 -102 0 -110 Z" fill="#ffffff" />
+  </g>
+
+  
+  <g class="smoke-wave1">
+    <path d="M815 1435 C790 1350 865 1290 810 1190 C760 1100 855 1010 795 900 C745 810 830 710 780 610" fill="none" stroke="url(#smokeGrad)" stroke-width="26" stroke-linecap="round" filter="url(#softBlur)" />
+    <path d="M815 1435 C800 1365 850 1300 815 1210 C780 1120 840 1030 805 930" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="6" stroke-linecap="round" filter="url(#softBlur)" />
+  </g>
+
+  <g class="smoke-wave2">
+    <path d="M540 595 C510 520 580 460 535 380 C495 310 565 240 525 160" fill="none" stroke="url(#smokeGrad)" stroke-width="22" stroke-linecap="round" filter="url(#softBlur)" />
+    
+    <ellipse cx="420" cy="1540" rx="280" ry="45" fill="#f5cba7" opacity="0.1" filter="url(#heavyBlur)" />
+    <ellipse cx="680" cy="1510" rx="310" ry="50" fill="#ffffff" opacity="0.09" filter="url(#heavyBlur)" />
+  </g>
+
+  
+  <g fill="none" stroke="url(#goldGrad)" stroke-width="3" opacity="0.55">
+    <path d="M24 60 V24 H60" />
+    <path d="M1056 60 V24 H1020" />
+    <path d="M24 1860 V1896 H60" />
+    <path d="M1056 1860 V1896 H1020" />
+  </g>
+</svg>

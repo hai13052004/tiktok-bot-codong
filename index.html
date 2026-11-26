@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Overlay TikTok Live - Cô Đồng Bổ Cau</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    overflow: hidden;
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    color: #fff;
+  }
+
+  /* Khung chuẩn TikTok Live 9:16 (1080x1920) */
+  #stage {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 1080px;
+    height: 1920px;
+    transform-origin: center center;
+  }
+
+  /* Bảng thông báo & kết quả quẻ ở phần trên */
+  .panel {
+    position: absolute;
+    left: 50px;
+    top: 140px; /* Tránh thanh trạng thái trên cùng của TikTok */
+    width: 980px;
+    padding: 26px 32px;
+    background: linear-gradient(180deg, rgba(45, 12, 58, 0.92), rgba(25, 8, 35, 0.92));
+    border: 3px solid #f1c40f;
+    border-radius: 26px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), inset 0 0 20px rgba(241, 196, 15, 0.25);
+    z-index: 10;
+  }
+
+  #note {
+    text-align: center;
+    font-size: 32px;
+    line-height: 1.45;
+    color: #fff8e7;
+    text-shadow: 0 2px 4px #000;
+  }
+  #note b { color: #ffd966; }
+
+  #card { display: none; }
+  #kind {
+    display: inline-block;
+    background: linear-gradient(45deg, #c0392b, #e74c3c);
+    border: 1px solid #ffd966;
+    font-size: 24px;
+    font-weight: bold;
+    padding: 4px 16px;
+    border-radius: 14px;
+    margin-right: 12px;
+    vertical-align: middle;
+  }
+  #nick {
+    font-size: 38px;
+    font-weight: bold;
+    color: #ffd966;
+    vertical-align: middle;
+    text-shadow: 0 2px 4px #000;
+  }
+  #birth {
+    font-size: 24px;
+    margin: 8px 0 12px;
+    color: #f5cba7;
+  }
+  #text {
+    font-size: 26px;
+    line-height: 1.4;
+    max-height: none;
+    overflow-y: auto;
+    color: #ffffff;
+  }
+
+  /* Khu vực sân khấu Cô Đồng & Khách */
+  #altar-area {
+    position: absolute;
+    left: 0;
+    top: 620px;
+    width: 1080px;
+    height: 620px;
+  }
+
+  /* Cô Đồng ngồi chính giữa */
+  #medium {
+    position: absolute;
+    left: 330px;
+    top: 20px;
+    width: 420px;
+    height: 540px;
+    z-index: 3;
+  }
+  #medium svg {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    
+  }
+
+  /* Hào quang sau lưng cô đồng */
+  .glow {
+    position: absolute;
+    left: -40px;
+    top: 10px;
+    width: 500px;
+    height: 450px;
+    z-index: 1;
+    background: radial-gradient(circle at center, rgba(255, 210, 90, 0.65), rgba(231, 76, 60, 0.2) 45%, rgba(255, 200, 90, 0) 72%);
+    animation: pulse 3.5s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 0.6; transform: scale(0.96); }
+    50% { opacity: 1; transform: scale(1.04); }
+  }
+
+  /* Hiệu ứng tay cô đồng bổ cau */
+  #hand-knife {
+    transform-origin: 265px 295px;
+    animation: chop 1.4s ease-in-out infinite;
+  }
+  @keyframes chop {
+    0%, 100% { transform: rotate(0deg); }
+    35% { transform: rotate(-18deg); }
+    55% { transform: rotate(6deg); }
+    75% { transform: rotate(-4deg); }
+  }
+
+  /* Hiệu ứng khói hương bay lên */
+  .smoke {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.45);
+    stroke-width: 3;
+    stroke-linecap: round;
+    animation: smokeRise 3s ease-in-out infinite; transform-box: fill-box; transform-origin: center bottom;
+  }
+  .smoke2 { animation-delay: 1.5s; }
+  @keyframes smokeRise {
+    0% { opacity: 0; transform: translateY(0) scaleX(1); }
+    40% { opacity: 0.6; }
+    100% { opacity: 0; transform: translateY(-45px) scaleX(1.3); }
+  }
+
+  /* Khách đang được xem quẻ ngồi bên trái cô đồng */
+  #guest {
+    display: none;
+    position: absolute;
+    left: 65px;
+    top: 230px;
+    width: 240px;
+    text-align: center;
+    z-index: 4;
+    animation: rise 0.6s ease-out;
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(40px) scale(0.9); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .head {
+    display: block;
+    margin: 0 auto;
+    border-radius: 50%;
+    border: 4px solid #ffd966;
+    object-fit: cover;
+    background: #5b3a7a;
+    position: relative;
+    z-index: 2;
+  }
+  #guest .head {
+    width: 140px;
+    height: 140px;
+    box-shadow: 0 0 20px rgba(255, 217, 102, 0.8);
+  }
+  .body {
+    margin: -18px auto 0;
+    background: linear-gradient(#8e44ad, #4a235a);
+    border: 2px solid #f1c40f;
+    border-bottom: none;
+  }
+  #guest .body {
+    width: 165px;
+    height: 120px;
+    border-radius: 82px 82px 0 0;
+  }
+  #guest .label {
+    font-size: 26px;
+    font-weight: bold;
+    color: #ffd966;
+    background: rgba(0, 0, 0, 0.65);
+    padding: 4px 12px;
+    border-radius: 12px;
+    margin-top: 6px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Danh sách chờ tối đa 30 người (Grid 6 cột x 5 hàng) */
+  #qbox {
+    display: none;
+    position: absolute;
+    left: 40px;
+    top: 1190px;
+    width: 1000px;
+    padding: 18px 20px;
+    background: rgba(20, 8, 30, 0.82);
+    border: 2px solid rgba(241, 196, 15, 0.65);
+    border-radius: 22px;
+    z-index: 5;
+  }
+  #qheader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    padding: 0 8px;
+  }
+  #qtitle {
+    font-size: 26px;
+    font-weight: bold;
+    color: #ffd966;
+    text-shadow: 0 2px 4px #000;
+  }
+  #qcount {
+    font-size: 22px;
+    background: #c0392b;
+    padding: 2px 14px;
+    border-radius: 12px;
+    font-weight: bold;
+  }
+
+  /* Lưới 6 cột cho 30 users */
+  #qrow {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 12px 10px;
+  }
+  .q {
+    position: relative;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 14px;
+    padding: 6px 4px;
+  }
+  .q-num {
+    position: absolute;
+    top: 4px;
+    left: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #ffd966;
+    background: rgba(0,0,0,0.6);
+    padding: 1px 6px;
+    border-radius: 8px;
+    z-index: 3;
+  }
+  .q .head {
+    width: 64px;
+    height: 64px;
+    border-width: 3px;
+  }
+  .q .label {
+    font-size: 17px;
+    font-weight: 600;
+    margin-top: 5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-shadow: 0 1px 3px #000;
+  }
+
+  #unlock {
+    display: none;
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    font-size: 24px;
+    font-weight: bold;
+    background: #e74c3c;
+    color: #fff;
+    border: 2px solid #ffd966;
+    border-radius: 14px;
+    padding: 14px 22px;
+    z-index: 99;
+    cursor: pointer;
+  }
+</style>
+<link rel="stylesheet" href="/static/extra.css">
+<link rel="stylesheet" href="/static/compact.css">
+</head>
+<body>
+<div id="stage">
+  <!-- Bảng hướng dẫn / Kết quả quẻ -->
+  <div id="note" class="panel">
+    Tặng <b>1 bông hoa</b> + comment <b>@ngày/tháng/năm sinh</b> để xem quẻ.<br>
+    Tặng <b>5 bông hoa</b> (hoặc quà lớn hơn) để xem phong thủy.
+  </div>
+  <div id="card" class="panel">
+    <div><span id="kind"></span><span id="nick"></span></div>
+    <div id="birth"></div>
+    <div id="text"></div>
+  </div>
+
+  <!-- Sân khấu Cô Đồng Bổ Cau & Khách -->
+  <div id="altar-area">
+    <div id="medium">
+      <div class="glow"></div>
+      <!-- SVG Cô Đồng đang bổ cau -->
+      <svg viewBox="0 0 420 540">
+        <!-- Chiếu / Bệ ngồi -->
+        <ellipse cx="210" cy="495" rx="195" ry="26" fill="#641e16" stroke="#f1c40f" stroke-width="3"/>
+        <ellipse cx="210" cy="490" rx="175" ry="18" fill="#922b21"/>
+
+        <!-- Tóc búi & Khăn đóng (mấn) đỏ viền vàng -->
+        <circle cx="210" cy="95" r="56" fill="#1a1a1a"/>
+        <path d="M148 92 C148 36 272 36 272 92 Z" fill="#b03a2e" stroke="#f1c40f" stroke-width="3"/>
+        <path d="M154 78 Q210 56 266 78" fill="none" stroke="#f1c40f" stroke-width="4"/>
+        <circle cx="210" cy="56" r="7" fill="#f1c40f"/>
+
+        <!-- Cổ & Khuôn mặt cô đồng -->
+        <rect x="194" y="138" width="32" height="42" rx="10" fill="#f5cba7"/>
+        <circle cx="210" cy="108" r="46" fill="#f5cba7"/>
+        <!-- Mái tóc rẽ ngôi -->
+        <path d="M164 102 C164 62 256 62 256 102 C242 78 178 78 164 102 Z" fill="#1b1b1b"/>
+        <!-- Khuyên tai vàng -->
+        <circle cx="163" cy="116" r="5" fill="#f1c40f"/>
+        <circle cx="257" cy="116" r="5" fill="#f1c40f"/>
+        <!-- Lông mày lá liễu -->
+        <path d="M182 96 Q192 90 202 96" stroke="#2c1e16" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M218 96 Q228 90 238 96" stroke="#2c1e16" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <!-- Đôi mắt hiền từ nhìn xuống đĩa cau -->
+        <path d="M184 108 Q192 114 200 108" stroke="#2c1e16" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M220 108 Q228 114 236 108" stroke="#2c1e16" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <!-- Má hồng & Môi son đỏ -->
+        <ellipse cx="180" cy="118" rx="7" ry="4" fill="#ec7063" opacity="0.5"/>
+        <ellipse cx="240" cy="118" rx="7" ry="4" fill="#ec7063" opacity="0.5"/>
+        <path d="M198 131 Q210 140 222 131 Q210 135 198 131 Z" fill="#c0392b" stroke="#c0392b" stroke-width="2"/>
+
+        <!-- Áo tứ thân / Áo dài khăn đóng đỏ thêu hoa văn vàng -->
+        <path d="M170 172 C105 188 70 320 55 478 L365 478 C350 320 315 188 250 172 Z" fill="#c0392b" stroke="#f1c40f" stroke-width="5"/>
+        <!-- Yếm đào bên trong -->
+        <path d="M182 172 L210 225 L238 172 Z" fill="#f1c40f"/>
+        <path d="M188 172 L210 212 L232 172 Z" fill="#e74c3c"/>
+        <!-- Chuỗi hạt ngọc / vòng cổ -->
+        <path d="M180 176 Q210 205 240 176" fill="none" stroke="#ffd966" stroke-width="4" stroke-dasharray="6,3"/>
+        <!-- Dải lụa thắt lưng vàng -->
+        <path d="M135 320 Q210 345 285 320 L278 342 Q210 365 142 342 Z" fill="#f1c40f"/>
+        <path d="M195 342 L180 430 L202 425 L210 345 Z" fill="#f39c12"/>
+        <path d="M225 342 L240 430 L218 425 L210 345 Z" fill="#f39c12"/>
+
+        <!-- Tay trái giữ quả cau trên mâm -->
+        <path d="M130 225 C105 265 125 315 178 335" fill="none" stroke="#a93226" stroke-width="34" stroke-linecap="round"/>
+        <circle cx="182" cy="336" r="16" fill="#f5cba7"/>
+
+        <!-- Mâm đồng / Đĩa trầu cau đặt phía trước -->
+        <ellipse cx="210" cy="368" rx="95" ry="24" fill="#d4ac0d" stroke="#f9e79f" stroke-width="3"/>
+        <ellipse cx="210" cy="364" rx="78" ry="17" fill="#f4d03f"/>
+
+        <!-- Lá trầu xanh trên đĩa -->
+        <path d="M155 362 C145 348 170 342 185 358 C172 368 160 368 155 362 Z" fill="#27ae60" stroke="#1e8449" stroke-width="2"/>
+        <path d="M235 365 C245 348 270 348 262 364 C252 372 240 370 235 365 Z" fill="#2ecc71" stroke="#1e8449" stroke-width="2"/>
+
+        <!-- Quả cau nguyên & Miếng cau đã bổ -->
+        <ellipse cx="195" cy="355" rx="14" ry="19" transform="rotate(-15 195 355)" fill="#229954" stroke="#145a32" stroke-width="2"/>
+        <!-- Miếng cau bổ đôi lộ ruột trắng hạt nâu -->
+        <path d="M212 344 C224 344 228 366 214 368 Z" fill="#fdfefe" stroke="#229954" stroke-width="3"/>
+        <circle cx="217" cy="357" r="4" fill="#873600"/>
+        <path d="M226 348 C236 350 236 368 225 368 Z" fill="#fdfefe" stroke="#229954" stroke-width="3"/>
+
+        <!-- Tay phải cầm dao bổ cau (Có chuyển động bổ cau) -->
+        <g id="hand-knife">
+          <path d="M290 225 C315 265 295 305 252 325" fill="none" stroke="#a93226" stroke-width="34" stroke-linecap="round"/>
+          <!-- Lưỡi dao bổ cau -->
+          <path d="M242 322 L196 346 C204 356 226 352 246 334 Z" fill="#ecf0f1" stroke="#7f8c8d" stroke-width="2"/>
+          <!-- Cán dao gỗ -->
+          <rect x="242" y="315" width="28" height="12" rx="5" transform="rotate(-24 242 315)" fill="#6e2c00"/>
+          <!-- Bàn tay cầm dao -->
+          <circle cx="250" cy="324" r="16" fill="#f5cba7"/>
+        </g>
+
+        <!-- Lư hương nhỏ phía trước mâm cau -->
+        <path class="smoke" d="M202 415 Q192 395 205 380 Q215 365 202 350"/>
+        <path class="smoke smoke2" d="M218 415 Q228 395 215 380 Q205 365 218 350"/>
+        <line x1="204" y1="435" x2="200" y2="412" stroke="#c0392b" stroke-width="2.5"/>
+        <line x1="210" y1="435" x2="210" y2="410" stroke="#c0392b" stroke-width="2.5"/>
+        <line x1="216" y1="435" x2="220" y2="412" stroke="#c0392b" stroke-width="2.5"/>
+        <path d="M182 435 L238 435 L230 468 L190 468 Z" fill="#b7950b" stroke="#f9e79f" stroke-width="2"/>
+        <ellipse cx="210" cy="435" rx="28" ry="6" fill="#7d6608"/>
+      </svg>
+    </div>
+
+    <!-- Khách đang xem quẻ -->
+    <div id="guest">
+      <img id="gimg" class="head" alt="">
+      <div class="body"></div>
+      <div id="gname" class="label"></div>
+    </div>
+  </div>
+
+  <!-- Danh sách chờ tối đa 30 người -->
+  <div id="qbox">
+    <div id="qheader">
+      <div id="qtitle">🔮 Danh sách chờ cô đồng bổ cau</div>
+      <div id="qcount">0/30</div>
+    </div>
+    <div id="qrow"></div>
+  </div>
+</div>
+
+<button id="unlock">🔊 Bấm để bật âm thanh</button>
+<audio id="player"></audio>
+<audio id="bgm" preload="auto"></audio>
+
+<script>
+var stage = document.getElementById("stage");
+var note = document.getElementById("note");
+var card = document.getElementById("card");
+var guest = document.getElementById("guest");
+var qbox = document.getElementById("qbox");
+var qrow = document.getElementById("qrow");
+var qcount = document.getElementById("qcount");
+var player = document.getElementById("player");
+var unlock = document.getElementById("unlock");
+var ws;
+var showNote = true;
+var cardVisible = false;
+
+var MAX_QUEUE = 30;
+var DEFAULT = "data:image/svg+xml;utf8," + encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">' +
+  '<rect width="100" height="100" fill="#5b3a7a"/>' +
+  '<circle cx="50" cy="38" r="18" fill="#d9c3ea"/>' +
+  '<path d="M15 100 C15 68 85 68 85 100 Z" fill="#d9c3ea"/>' +
+  '</svg>'
+);
+
+/* Scale chuẩn màn hình dọc TikTok Live (1080x1920) */
+function fit() {
+  var s = Math.min(window.innerWidth / 1080, window.innerHeight / 1920);
+  stage.style.transform = "translate(-50%, -50%) scale(" + s + ")";
+}
+window.onresize = fit;
+fit();
+
+function send(m) {
+  if (ws && ws.readyState === 1) ws.send(m);
+}
+
+function setHead(img, avatar) {
+  img.referrerPolicy = "no-referrer";
+  img.onerror = function () { img.onerror = null; img.src = DEFAULT; };
+  img.src = avatar || DEFAULT;
+}
+
+
+var bgm = document.getElementById("bgm");
+var bgmOn = true;
+var bgmVol = 0.25;
+var bgmDuck = 0.06;
+var tracks = [];
+var trackIdx = 0;
+var ttsActive = false;
+var fadeTimer = null;
+
+function fadeBgm(target) {
+  if (fadeTimer) clearInterval(fadeTimer);
+  target = Math.max(0, Math.min(1, target));
+  fadeTimer = setInterval(function () {
+    var diff = target - bgm.volume;
+    if (Math.abs(diff) <= 0.02) {
+      bgm.volume = target;
+      clearInterval(fadeTimer);
+      fadeTimer = null;
+    } else {
+      bgm.volume = Math.max(0, Math.min(1, bgm.volume + (diff > 0 ? 0.02 : -0.02)));
+    }
+  }, 40);
+}
+
+function startBgmTrack(resetIdx) {
+  if (!bgmOn || !tracks.length) {
+    bgm.pause();
+    return;
+  }
+  if (resetIdx) trackIdx = 0;
+  if (trackIdx >= tracks.length) trackIdx = 0;
+  var want = tracks[trackIdx];
+  if (!bgm.src || !bgm.src.endsWith(want)) {
+    bgm.src = want;
+  }
+  bgm.volume = ttsActive ? bgmDuck : bgmVol;
+  if (bgm.paused) {
+    bgm.play().catch(function () { unlock.style.display = "block"; });
+  }
+}
+
+bgm.onended = function () {
+  if (!tracks.length) return;
+  trackIdx = (trackIdx + 1) % tracks.length;
+  bgm.src = tracks[trackIdx];
+  bgm.volume = ttsActive ? bgmDuck : bgmVol;
+  bgm.play().catch(function () {});
+};
+
+bgm.onerror = function () {
+  if (tracks.length > 1) {
+    trackIdx = (trackIdx + 1) % tracks.length;
+    bgm.src = tracks[trackIdx];
+    bgm.play().catch(function () {});
+  }
+};
+
+player.addEventListener("play", function () {
+  ttsActive = true;
+  if (bgmOn) fadeBgm(bgmDuck);
+});
+
+function restoreBgm() {
+  ttsActive = false;
+  if (bgmOn) fadeBgm(bgmVol);
+}
+player.addEventListener("ended", restoreBgm);
+player.addEventListener("pause", restoreBgm);
+player.addEventListener("error", restoreBgm);
+
+player.onended = function () { send("done"); };
+player.onerror = function () { send("done"); };
+
+unlock.onclick = function () {
+  unlock.style.display = "none";
+  if (player.src) player.play().catch(function () {});
+  startBgmTrack(false);
+};
+
+function show(m) {
+  cardVisible = true;
+  var kindLabel = m.kind === "reoten" ? "Tri ân 10 hoa hồng" : (m.kind === "phongthuy" ? "Phong thủy" : "Quẻ cau");
+  document.getElementById("kind").textContent = kindLabel;
+  document.getElementById("nick").textContent = m.nick;
+  document.getElementById("birth").textContent = m.kind === "reoten" ? m.birth : ("Ngày sinh: " + m.birth);
+  document.getElementById("text").textContent = m.text;
+  setHead(document.getElementById("gimg"), m.avatar);
+  document.getElementById("gname").textContent = m.nick;
+
+  note.style.display = "none";
+  card.style.display = "block";
+  guest.style.display = "none";
+  void guest.offsetWidth;
+  guest.style.display = "block";
+
+  if (m.audio) {
+    player.src = m.audio;
+    player.play().catch(function () { unlock.style.display = "block"; });
+  }
+}
+
+function applyNote() {
+  note.style.display = (showNote && !cardVisible) ? "block" : "none";
+}
+
+function hide() {
+  cardVisible = false;
+  card.style.display = "none";
+  guest.style.display = "none";
+  applyNote();
+  player.pause();
+  unlock.style.display = "none";
+}
+
+/* Hiển thị tối đa 30 users đang chờ */
+function showQueue(m) {
+  qrow.innerHTML = "";
+  var items = m.items || [];
+  if (!items.length) {
+    qbox.style.display = "none";
+    return;
+  }
+  qbox.style.display = "block";
+  var visibleItems = items.slice(0, MAX_QUEUE);
+  qcount.textContent = items.length > MAX_QUEUE
+    ? MAX_QUEUE + "+ người chờ"
+    : items.length + "/" + MAX_QUEUE + " người chờ";
+
+  visibleItems.forEach(function (it, idx) {
+    var q = document.createElement("div");
+    q.className = "q";
+
+    var num = document.createElement("span");
+    num.className = "q-num";
+    num.textContent = "#" + (idx + 1);
+
+    var img = document.createElement("img");
+    img.className = "head";
+    setHead(img, it.avatar);
+
+    var lb = document.createElement("div");
+    lb.className = "label";
+    lb.textContent = it.nick;
+
+    q.appendChild(num);
+    q.appendChild(img);
+    q.appendChild(lb);
+    qrow.appendChild(q);
+  });
+}
+
+function connect() {
+  var proto = location.protocol === "https:" ? "wss://" : "ws://";
+  ws = new WebSocket(proto + location.host + "/ws");
+  ws.onmessage = function (e) {
+    var m = JSON.parse(e.data);
+    if (m.type === "config") {
+      showNote = !!m.show_note;
+      applyNote();
+      bgmOn = !!m.bgm_on;
+      bgmVol = typeof m.bgm_vol === "number" ? m.bgm_vol : 0.25;
+      bgmDuck = typeof m.bgm_duck === "number" ? m.bgm_duck : 0.06;
+      var newTracks = m.tracks || [];
+      var changed = JSON.stringify(newTracks) !== JSON.stringify(tracks);
+      tracks = newTracks;
+      if (!bgmOn || !tracks.length) { bgm.pause(); } else if (changed || bgm.paused) { startBgmTrack(changed); } else { fadeBgm(ttsActive ? bgmDuck : bgmVol); }
+    } else if (m.type === "bgm_next") {
+      if (tracks.length) { trackIdx = (trackIdx + 1) % tracks.length; bgm.src = tracks[trackIdx]; bgm.play().catch(function () {}); }
+    } else if (m.type === "show") show(m);
+    else if (m.type === "hide") hide();
+    else if (m.type === "queue") showQueue(m); else if (m.type === "say") say(m); else if (m.type === "unsay") unsay();
+  };
+  ws.onclose = function () { setTimeout(connect, 2000); };
+}
+connect();
+</script>
+<script src="/static/extra.js"></script>
+</body>
+</html>

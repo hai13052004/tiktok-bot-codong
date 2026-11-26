@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bảng điều khiển Cô Đồng Live</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 20px;
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    background: #140a1a; color: #f7efe5;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  h1 { color: #ffd966; font-size: 24px; margin: 0 0 16px; }
+  .card {
+    background: #22112c; border: 1px solid #59336e;
+    border-radius: 14px; padding: 18px; margin-bottom: 16px;
+  }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  input[type=text] {
+    flex: 1; min-width: 200px; padding: 11px 14px;
+    border-radius: 10px; border: 1px solid #76448a;
+    background: #120818; color: #fff; font-size: 16px;
+  }
+  input[type=range] { flex: 1; min-width: 160px; accent-color: #ffd966; }
+  button {
+    padding: 10px 15px; border: none; border-radius: 10px;
+    font-size: 14px; font-weight: 600; cursor: pointer;
+    background: #8e44ad; color: #fff;
+  }
+  button:hover { filter: brightness(1.1); }
+  .btn-ok { background: #27ae60; }
+  .btn-stop { background: #c0392b; }
+  .btn-warn { background: #d68910; }
+  .btn-sec { background: #4a235a; border: 1px solid #76448a; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+  .stat { background: #160b1d; padding: 12px; border-radius: 10px; text-align: center; }
+  .stat .num { font-size: 24px; font-weight: bold; color: #ffd966; }
+  .stat .lbl { font-size: 13px; color: #cbb7d4; margin-top: 4px; }
+  .badge {
+    display: inline-block; padding: 4px 10px; border-radius: 20px;
+    font-size: 13px; font-weight: bold; background: #4a235a;
+  }
+  .badge.connected { background: #1e8449; }
+  .badge.retrying, .badge.connecting { background: #b9770e; }
+  .badge.stopped { background: #922b21; }
+  .err { color: #ff8a80; font-size: 13px; margin-top: 8px; word-break: break-word; }
+  .hint { color: #cbb7d4; font-size: 13px; margin-top: 6px; }
+  label.chk { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 14px; cursor: pointer; }
+  .track {
+    display: flex; justify-content: space-between; align-items: center;
+    background: #160b1d; padding: 8px 12px; border-radius: 8px; margin-top: 8px; font-size: 14px;
+  }
+  a { color: #ffd966; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Điều khiển TikTok Live — Cô Đồng Bổ Cau</h1>
+
+  <div class="card">
+    <div class="row" style="justify-content: space-between; margin-bottom: 12px;">
+      <div>Trạng thái: <span id="stBadge" class="badge">Đang tải...</span></div>
+      <a href="/" target="_blank">Mở màn hình Live (/)</a>
+    </div>
+    <div class="row">
+      <input id="username" type="text" placeholder="Nhập TikTok username (vd: bi.em9229)">
+      <button class="btn-ok" onclick="startLive()">Kết nối Live</button>
+      <button class="btn-stop" onclick="stopLive()">Ngắt</button>
+    </div>
+    <label class="chk">
+      <input id="autoConnect" type="checkbox"> Tự động kết nối lại kênh này khi server khởi động
+    </label>
+    <div id="errBox" class="err"></div>
+
+    <div class="stats">
+      <div class="stat"><div id="vCount" class="num">0</div><div class="lbl">Mắt xem</div></div>
+      <div class="stat"><div id="lCount" class="num">0</div><div class="lbl">Lượt thả tim</div></div>
+      <div class="stat"><div id="qCount" class="num">0</div><div class="lbl">Người đang chờ</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div style="font-weight:bold; margin-bottom:12px;">Hiển thị & Hàng đợi</div>
+    <div class="row">
+      <button id="btnNote" class="btn-sec" onclick="toggleNote()">Bảng luật trên Live: ...</button>
+      <button id="btnIdle" class="btn-sec" onclick="toggleIdle()">Nói lúc rảnh: ...</button>
+      <button onclick="post('/api/say')">Nói 1 câu ngay</button>
+      <button class="btn-warn" onclick="post('/api/skip')">Bỏ qua lượt đang đọc</button>
+      <button class="btn-stop" onclick="clearQueue()">Xóa hàng đợi</button>
+      <button class="btn-ok" onclick="testShoutout()">Test réo tên 10 hoa</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div style="font-weight:bold; margin-bottom:12px;">Nhạc nền (Tự giảm tiếng khi cô đồng nói)</div>
+    <div class="row" style="margin-bottom:12px;">
+      <button id="btnBgm" class="btn-sec" onclick="toggleBgm()">Nhạc nền: ...</button>
+      <button onclick="post('/api/bgm/next')">Chuyển bài tiếp</button>
+    </div>
+
+    <div class="row" style="margin-bottom:8px;">
+      <span style="min-width:170px; font-size:14px;">Âm lượng bình thường: <b id="volVal">25%</b></span>
+      <input id="volRange" type="range" min="0" max="100" value="25" oninput="onSlide()" onchange="saveBgm()">
+    </div>
+    <div class="row" style="margin-bottom:14px;">
+      <span style="min-width:170px; font-size:14px;">Lúc cô đồng đọc: <b id="duckVal">6%</b></span>
+      <input id="duckRange" type="range" min="0" max="100" value="6" oninput="onSlide()" onchange="saveBgm()">
+    </div>
+
+    <div class="row">
+      <input id="ytUrl" type="text" placeholder="Dán link YouTube nhạc sáo trúc không bản quyền...">
+      <button class="btn-ok" onclick="dlMusic()">Tải về máy chủ</button>
+    </div>
+    <div id="dlMsg" class="hint"></div>
+    <div id="trackList" style="margin-top:10px;"></div>
+  </div>
+</div>
+
+<script>
+var showNote = true;
+var idleOn = true;
+var bgmOn = true;
+var inputTouched = false;
+var sliding = false;
+var cfgLoaded = false;
+document.getElementById("username").addEventListener("input", function () { inputTouched = true; });
+document.getElementById("username").addEventListener("keydown", function (e) { if (e.key === "Enter") startLive(); });
+
+async function post(url, body) {
+  var opts = { method: "POST" };
+  if (body) {
+    opts.headers = { "Content-Type": "application/json" };
+    opts.body = JSON.stringify(body);
+  }
+  var r = await fetch(url, opts);
+  var d = await r.json();
+  refresh();
+  return d;
+}
+
+function startLive() {
+  var u = document.getElementById("username").value.trim();
+  if (!u) return alert("Hãy nhập username TikTok!");
+  var auto = document.getElementById("autoConnect").checked;
+  inputTouched = false;
+  document.getElementById("stBadge").textContent = "Đang chuyển sang @" + u + "...";
+  post("/api/live/start", { username: u, auto_connect: auto });
+}
+
+function stopLive() { post("/api/live/stop"); }
+function toggleNote() { post("/api/note/" + (showNote ? "off" : "on")); }
+function toggleIdle() { post("/api/idle/" + (idleOn ? "off" : "on")); }
+function clearQueue() { if (confirm("Xóa toàn bộ người đang chờ?")) post("/api/clear"); }
+
+function testShoutout() {
+  var name = prompt("Nhập tên khách để test réo tên 10 hoa:", "Minh Anh");
+  if (name) post("/api/test/shoutout", { nick: name });
+}
+
+function onSlide() {
+  sliding = true;
+  document.getElementById("volVal").textContent = document.getElementById("volRange").value + "%";
+  document.getElementById("duckVal").textContent = document.getElementById("duckRange").value + "%";
+}
+
+function saveBgm() {
+  sliding = false;
+  var vol = parseInt(document.getElementById("volRange").value, 10) / 100;
+  var duck = parseInt(document.getElementById("duckRange").value, 10) / 100;
+  post("/api/bgm/config", { bgm_on: bgmOn, bgm_vol: vol, bgm_duck: duck });
+}
+
+function toggleBgm() {
+  bgmOn = !bgmOn;
+  saveBgm();
+}
+
+async function dlMusic() {
+  var url = document.getElementById("ytUrl").value.trim();
+  if (!url) return alert("Hãy dán link YouTube!");
+  var res = await post("/api/bgm/download", { url: url });
+  if (!res.ok) alert(res.reason || "Không tải được");
+  else document.getElementById("ytUrl").value = "";
+}
+
+function delTrack(name) {
+  if (confirm("Xóa bài " + name + "?")) post("/api/bgm/delete", { name: name });
+}
+
+async function refresh() {
+  try {
+    var r = await fetch("/api/admin/status");
+    var d = await r.json();
+    var live = d.live || {};
+    var st = live.status || "idle";
+    var b = document.getElementById("stBadge");
+    b.className = "badge " + st;
+    b.textContent = st + (live.username ? " (@" + live.username + ")" : "");
+    document.getElementById("errBox").textContent = live.last_error || "";
+    document.getElementById("vCount").textContent = live.viewers || 0;
+    document.getElementById("lCount").textContent = live.likes || 0;
+    document.getElementById("qCount").textContent = d.queue_len || 0;
+
+    if (!inputTouched && d.saved_username && !document.getElementById("username").value) {
+      document.getElementById("username").value = d.saved_username;
+    }
+    if (!cfgLoaded) { document.getElementById("autoConnect").checked = !!d.auto_connect; cfgLoaded = true; }
+
+    showNote = !!d.show_note;
+    idleOn = !!d.idle_on;
+    bgmOn = !!d.bgm_on;
+    document.getElementById("btnNote").textContent = "Bảng luật trên Live: " + (showNote ? "ĐANG BẬT" : "ĐANG TẮT");
+    document.getElementById("btnIdle").textContent = "Nói lúc rảnh: " + (idleOn ? "ĐANG BẬT" : "ĐANG TẮT");
+    document.getElementById("btnBgm").textContent = "Nhạc nền: " + (bgmOn ? "ĐANG BẬT" : "ĐANG TẮT");
+
+    if (!sliding) {
+      var v = Math.round((d.bgm_vol ?? 0.25) * 100);
+      var k = Math.round((d.bgm_duck ?? 0.06) * 100);
+      document.getElementById("volRange").value = v;
+      document.getElementById("duckRange").value = k;
+      document.getElementById("volVal").textContent = v + "%";
+      document.getElementById("duckVal").textContent = k + "%";
+    }
+
+    var dl = d.dl_state || {};
+    document.getElementById("dlMsg").textContent = dl.msg || "";
+
+    var tl = document.getElementById("trackList");
+    tl.innerHTML = "";
+    (d.tracks || []).forEach(function (t) {
+      var div = document.createElement("div");
+      div.className = "track";
+      var sp = document.createElement("span");
+      sp.textContent = t.name + " (" + t.size_mb + " MB)";
+      var btn = document.createElement("button");
+      btn.className = "btn-stop";
+      btn.textContent = "Xóa";
+      btn.onclick = function () { delTrack(t.name); };
+      div.appendChild(sp);
+      div.appendChild(btn);
+      tl.appendChild(div);
+    });
+  } catch (e) {}
+}
+
+refresh();
+setInterval(refresh, 2000);
+</script>
+</body>
+</html>
